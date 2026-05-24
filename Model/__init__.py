@@ -1,29 +1,3 @@
-from dataclasses import dataclass
-
-from dataclasses import dataclass
-
-
-@dataclass
-class AIRComponents:
-    co: float
-    no: float
-    no2: float
-    o3: float
-    so2: float
-    pm2_5: float
-    pm10: float
-    nh3: float
-
-
-@dataclass
-class Polution:
-    lon:float
-    lat:float
-    agi:int
-    components:AIRComponents
-
-
-
 
 '''
 JSON query result based on : http://api.openweathermap.org/data/2.5/air_pollution?lat=50.0647&lon=19.9450&appid={{weather}}
