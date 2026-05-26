@@ -1,6 +1,6 @@
-from IpolutionParser import IPolutionDataParser
-from Model.polution import Polution
-from Model.componet import AIRComponents
+from DOMEN.Model.Extras.IpolutionParser import IPolutionDataParser
+from DOMEN.Model.polution import Polution
+from DOMEN.Model.componet import AIRComponents
 
 
 class OpenWeatherMapParser(IPolutionDataParser):

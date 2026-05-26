@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import Any
-from Model.polution import Polution
+from DOMEN.Model.polution import Polution
 
 
 #interface 
