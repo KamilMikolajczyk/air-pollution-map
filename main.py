@@ -1,5 +1,5 @@
-from Model.polution import Polution
-from Model.componet import AIRComponents
+from DOMEN.Model.polution import Polution
+from DOMEN.Model.componet import AIRComponents
 
 
 
