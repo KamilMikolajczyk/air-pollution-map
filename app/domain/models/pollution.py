@@ -1,20 +1,21 @@
 from dataclasses import dataclass, field, InitVar
 from typing import Optional
 from datetime import datetime
-from .componet import AIRComponents
+from .air_components import AIRComponents
 
 @dataclass
 class Polution:
     
     lon:float
     lat:float
-    agi:int
+    aqi:int
     raw_timestamp:InitVar[int]
     
     ditailsComponents:AIRComponents
     
     city:Optional[any]= field(default=None)
     date_processed: datetime = field(init=False)
+    #Po co timestamp ? 
     
     def __post_init__(self, raw_timestamp:int):
         if self.ditailsComponents is None:
