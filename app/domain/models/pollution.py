@@ -4,21 +4,21 @@ from datetime import datetime
 from .air_components import AIRComponents
 
 @dataclass
-class Polution:
+class Pollution:
     
     lon:float
     lat:float
     aqi:int
     raw_timestamp:InitVar[int]
     
-    ditailsComponents:AIRComponents
+    details_components:AIRComponents
     
     city:Optional[any]= field(default=None)
     date_processed: datetime = field(init=False)
     #Po co timestamp ? 
     
     def __post_init__(self, raw_timestamp:int):
-        if self.ditailsComponents is None:
+        if self.details_components is None:
             raise ValueError("The Air Components cannot be obtained for the specyfic ")
         try:
             self.date_processed = datetime.fromtimestamp(raw_timestamp)

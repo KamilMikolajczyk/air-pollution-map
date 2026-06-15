@@ -6,15 +6,22 @@ class RequestGenerator():
         self.api_key = api_key
         self.url = url
         
-    def RequestGet(self,paramsRequest:dict):
-        paramsRequest["appid"] = self.api_key
-        response = requests.get(self.url, params = paramsRequest)
+    def request_get(self, params_request: dict):
+        request_params = dict(params_request)
+        request_params["appid"] = self.api_key
+        response = requests.get(self.url, params=request_params, timeout=15)
+        response.raise_for_status()
         return response.json()
+
+    def RequestGet(self,paramsRequest:dict):
+        return self.request_get(paramsRequest)
     
 def test():
     
-    api_key = "b36a15f45fed119f8b0368e4b5e35f0c"
+    api_key = ""
     url = r"https://api.openweathermap.org/data/2.5/air_pollution"
+    if not api_key:
+        raise RuntimeError("Set api_key before running this manual test.")
     
     singleRequest = RequestGenerator(api_key= api_key, url=url)
     for i in range(50):

@@ -1,0 +1,16 @@
+{
+    "Krakow": {"coords": [50.0647, 19.9450]},
+    "Warszawa": {"coords": [52.2297, 21.0122]},
+    "Gdansk": {"coords": [54.3520, 18.6466]},
+    "Barisal": {"coords": [22.7010, 90.3535]},
+    "Delhi": {"coords": [28.6139, 77.2090]},
+    "Lahore": {"coords": [31.5204, 74.3587]},
+    "Dhaka": {"coords": [23.8103, 90.4125]},
+    "Kanpur": {"coords": [26.4499, 80.3319]},
+    "Hotan": {"coords": [37.1143, 79.9222]},
+    "Kabul": {"coords": [34.5553, 69.2075]},
+    "Baghdad": {"coords": [33.3152, 44.3661]},
+    "Ulaanbaatar": {"coords": [47.8864, 106.9057]},
+    "Karachi": {"coords": [24.8607, 67.0011]},
+    "Cairo": {"coords": [30.0444, 31.2357]}
+}

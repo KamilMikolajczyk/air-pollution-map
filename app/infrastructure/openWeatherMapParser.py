@@ -1,9 +1,10 @@
-from app.application.pollution_parser import IPolutionDataParser
-from app.domain.models.pollution import Polution
+from app.infrastructure.open_weather.pollution_parser import IPollutionDataParser
+from app.domain.models.pollution import Pollution
 from app.domain.models.air_components import AIRComponents
 
 
 '''
+SAMPLE OF JSON.DATA FROM REQUEST:
 {'coord': {'lon': 20.827, 'lat': 50.9467},
 'list':
     [{
@@ -17,27 +18,33 @@ from app.domain.models.air_components import AIRComponents
 }
 '''
 
-
-class OpenWeatherMapParser(IPolutionDataParser):
+class OpenWeatherMapParser(IPollutionDataParser):
     
     def parse(self, raw_data:dict, city:str=None):
         try:
             coord = raw_data["coord"]#ok
-            compontents = raw_data["list"][0]["components"]#ok
-            agi_value = raw_data["list"][0]["main"]#ok
+            components = raw_data["list"][0]["components"]#ok
+            aqi_value = raw_data["list"][0]["main"]#ok
             date = raw_data["list"][0]['dt']#ok
-            com_ob = AIRComponents(**compontents)
+            com_ob = AIRComponents(**components)
 
-            return Polution(
-                aqi=agi_value.get("aqi", 0),
+            return Pollution(
+                aqi=aqi_value.get("aqi", 0),
                 lon=coord.get("lon", 0),
                 lat=coord.get("lat", 0),
                 raw_timestamp=date,
-                ditailsComponents=com_ob,
+                details_components=com_ob,
                 city=city
             )
-        except  (KeyError, IndexError) as e:
-            return Polution(0, 0.0, 0.0, 0, None, None)
+        except (KeyError, IndexError, TypeError):
+            return Pollution(
+                lon=0.0,
+                lat=0.0,
+                aqi=0,
+                raw_timestamp=0,
+                details_components=AIRComponents(),
+                city=city
+            )
         
         
         
