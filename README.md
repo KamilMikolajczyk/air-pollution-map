@@ -1,4 +1,4 @@
-![1781535660186](image/README/1781535660186.png)![1781535663693](image/README/1781535663693.png)![1781535666208](image/README/1781535666208.png)# Air Pollution Map
+# Air Pollution Map
 
 Desktop application for checking air pollution data from OpenWeatherMap and displaying interpolated AQI values on an interactive map.
 
@@ -69,7 +69,20 @@ Start the application:
 python -m presentation.app
 ```
 
-## GitHub
+## Create GitHub Repository
+
+On the GitHub "Create a new repository" page use:
+
+- Repository name: `air-pollution-map`
+- Description: `Desktop app for visualizing OpenWeatherMap air pollution data with AQI interpolation`
+- Visibility: `Public` or `Private`
+- Add README: `Off`
+- Add .gitignore: `No .gitignore`
+- Add license: `No license`
+
+Keep README and `.gitignore` disabled because this project already contains both files locally.
+
+## Push To GitHub
 
 Before pushing, check what Git will include:
 
@@ -83,26 +96,32 @@ Make sure secrets and virtual environments are ignored:
 git check-ignore -v secrect.json .env .venv312
 ```
 
-Create a commit:
+Create the first commit:
 
 ```bash
 git add .
 git commit -m "Add air pollution map application"
 ```
 
-Create an empty repository on GitHub, then connect it:
+Connect your local project to the empty GitHub repository:
 
 ```bash
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git remote add origin https://github.com/KamilMikolajczyk/air-pollution-map.git
 git push -u origin main
 ```
 
-If the remote already exists, use:
+If `origin` already exists, use:
 
 ```bash
-git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git remote set-url origin https://github.com/KamilMikolajczyk/air-pollution-map.git
 git push -u origin main
+```
+
+Repository URL:
+
+```text
+https://github.com/KamilMikolajczyk/air-pollution-map.git
 ```
 
 ## Notes
