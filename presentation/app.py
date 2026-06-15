@@ -230,9 +230,6 @@ class MyWeatherApplication(QMainWindow):
     def render_map(self, map_object: folium.Map):
         self.web_view.setHtml(map_object.get_root().render())
 
-
-MayWetherApplication = MyWeatherApplication  # Alias dla wstecznej kompatybilności
-
 if __name__ == "__main__":
     qt_app = QApplication(sys.argv)
     window = MyWeatherApplication(load_city_list(), load_api_key())
