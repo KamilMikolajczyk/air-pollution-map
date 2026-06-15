@@ -1,4 +1,4 @@
-# Air Pollution Map
+![1781535660186](image/README/1781535660186.png)![1781535663693](image/README/1781535663693.png)![1781535666208](image/README/1781535666208.png)# Air Pollution Map
 
 Desktop application for checking air pollution data from OpenWeatherMap and displaying interpolated AQI values on an interactive map.
 
