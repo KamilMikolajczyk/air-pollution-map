@@ -1,19 +1,25 @@
 import os
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 import json
+
+import PySide6
+
+QT_PLUGINS_PATH = Path(PySide6.__file__).resolve().parent / "Qt" / "plugins"
+QT_PLATFORMS_PATH = QT_PLUGINS_PATH / "platforms"
+
+os.environ.setdefault("QT_PLUGIN_PATH", str(QT_PLUGINS_PATH))
+os.environ.setdefault("QT_QPA_PLATFORM_PLUGIN_PATH", str(QT_PLATFORMS_PATH))
+
 import folium
 import numpy as np
 from folium.raster_layers import ImageOverlay
-from PySide6.QtCore import QLibraryInfo
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import (
     QApplication, QHBoxLayout, QLabel, QListWidget,
     QMainWindow, QPushButton, QVBoxLayout, QWidget,
 )
-
-os.environ.setdefault("QT_QPA_PLATFORM_PLUGIN_PATH", QLibraryInfo.path(QLibraryInfo.LibraryPath.PluginsPath))
 
 from app.domain.models.pollution import Pollution
 from app.domain.models.polutionInterpolation import PollutionInterpolator
